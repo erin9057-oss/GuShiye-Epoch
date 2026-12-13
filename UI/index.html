@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>时序 · 顾时夜</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header>
+ <div><small>GU SHIYE　 /　 EPOCH</small><h1>时序<span>顾时夜</span></h1></div>
+ <p>下次，在哪里见面？</p>
+</header>
+<main>
+ <section class="themes" aria-label="选择篇章">
+  <button id="Infinite" aria-pressed="true"><small>01　/　INFINITE</small><b>银非集团</b><em>来日方长，等你回来就是。</em></button>
+  <button id="Orbit" aria-pressed="false"><small>02　/　ORBIT</small><b>星球意识</b><em>你是我苏醒的意义。</em></button>
+ </section>
+ <section class="fields">
+  <label>你希望我怎么称呼你？<input id="player" placeholder="玩家" maxlength="6" autocomplete="off" spellcheck="false"></label>
+  <label>这颗星球，等你来命名。<span>星球意识</span><input id="planet" placeholder="你的星球" maxlength="8" autocomplete="off" spellcheck="false"></label>
+ </section>
+ <div class="heading">片尾快捷方式<span>选好常用的应用，我放在片尾。不选，就留着我们的回忆。</span></div>
+ <section id="slots"></section>
+ <section class="toggles">
+  <label title="每次登录这台 Mac，我都来接你。"><input type="checkbox" id="login">登录时播放</label>
+  <label title="你解锁屏幕时，我也会在。"><input type="checkbox" id="unlock">解锁时播放</label>
+  <label title="想听我的声音时，点一下右上角就好。"><input type="checkbox" id="mute">默认静音</label>
+  <button id="reset">恢复默认</button>
+ </section>
+</main>
+<footer>
+ <p id="note" role="status"></p>
+ <button id="preview" title="按 Esc 就能回来。">▶　预览</button>
+ <button id="save">保存</button>
+</footer>
+<script src="slots.js"></script><script src="settings.js"></script>
+</body></html>

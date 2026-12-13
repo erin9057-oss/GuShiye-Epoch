@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>银非 · 隔窗</title>
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="chronograph.css"></head>
+<body class="boot">
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#fff1c9"/><stop offset=".32" stop-color="#c79e61"/><stop offset=".49" stop-color="#fff6da"/><stop offset=".85" stop-color="#d2b179"/><stop offset="1" stop-color="#ffeece"/></linearGradient>
+  <symbol id="infinite" viewBox="0 0 160 90">
+   <path d="M80 45C64 28 54 13 36 13C-3 13 -3 77 36 77C54 77 64 62 80 45S106 13 124 13C163 13 163 77 124 77C106 77 96 62 80 45Z" fill="none" stroke="url(#foil)" stroke-width="10"/>
+   <path d="M62 26 Q80 44 98 64" stroke="#0d1e32" stroke-width="15" fill="none"/>
+   <path d="M36 13C54 13 64 28 80 45S106 77 124 77" fill="none" stroke="url(#foil)" stroke-width="10"/>
+   <path fill="url(#foil)" d="M80 1Q81 15 94 16Q81 17 80 31Q79 17 66 16Q79 15 80 1M80 65Q81 74 89 75Q81 76 80 85Q79 76 71 75Q79 74 80 65"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<div id="art" aria-hidden="true">
+ <img id="sky" src="towers.jpg"><video id="approach" muted playsinline preload="auto" src="approach.mp4"></video>
+ <img id="portal" src="approach-cover.jpg"><img id="palm" src="palm.jpg"><video id="promise" playsinline preload="auto" src="promise.mp4" poster="palm.jpg"></video>
+ <video id="return" playsinline preload="auto" src="return.mp4"></video>
+ <img id="day" src="portrait.png"><img id="vista"><img id="near" src="sun.jpg">
+</div>
+<div id="shade"></div><canvas id="weather" aria-hidden="true"></canvas>
+<div id="glass"></div>
+<header>
+ <button id="brand" data-replay title="重播银非集团" aria-label="重播银非集团" disabled><svg><use href="#infinite"/></svg><span>INFINITE<small>银非集团</small></span></button>
+ <div class="tools">
+  <time></time><button id="sound" aria-label="静音" title="静音 M"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="off" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+ </div>
+</header>
+<section id="ledger">
+ <div class="kicker">EXECUTIVE OFFICE</div>
+ <h1>私人终端</h1>
+ <div class="bar"><i></i></div>
+ <div class="rows"><div id="roll"></div></div>
+ <div class="meta"><span id="machine">macOS</span><span id="source">系统组件</span></div>
+</section>
+<div id="reading"><button id="hold" aria-label="暂停翻页"><span>Ⅱ</span> 暂停</button></div>
+<div id="seal" aria-hidden="true">
+ <svg viewBox="-250 -250 500 500" id="plate">
+  <defs><path id="legend" d="M-193 0A193 193 0 1 1 193 0A193 193 0 1 1-193 0"/></defs>
+  <g fill="none" stroke="currentColor">
+   <circle r="227" opacity=".4" stroke-width=".6"/><circle r="210" opacity=".8"/>
+   <circle r="181" opacity=".8" stroke-width=".55"/><circle r="178" stroke-dasharray="1 3" opacity=".6"/>
+   <circle r="99" opacity=".6"/><circle r="92" stroke-width=".45"/>
+   <g id="ticks"></g><g id="engrave" stroke-width=".52"></g>
+   <g id="needle"><path d="M-217 0A217 217 0 0 1 0-217" stroke="url(#foil)" stroke-width="2"/><use href="#star" x="-11" y="-228" width="22" height="22"/></g>
+  </g>
+  <text fill="currentColor" font-size="10" letter-spacing="4.3"><textPath href="#legend" startOffset="25%" text-anchor="middle">INFINITE　·　PRIVATE OFFICE</textPath><textPath href="#legend" startOffset="75%" text-anchor="middle">GU SHIYE　·　INFINITE</textPath></text>
+  <use href="#infinite" x="-66" y="-53" width="132" height="76"/><text y="52" x="2" fill="currentColor" text-anchor="middle" font-size="13" letter-spacing="5">银非</text>
+  <g id="accessSeal">
+   <circle r="165" fill="#081628"/>
+   <circle r="163" fill="none" stroke="currentColor" stroke-opacity=".47" stroke-width=".65"/>
+   <use href="#infinite" x="-31" y="-133" width="62" height="35"/>
+   <text y="-75" x="2" text-anchor="middle" fill="currentColor" font-family="Didot, serif" font-size="14" letter-spacing="3">INFINITE</text>
+   <path d="M-95 -58H-8M8 -58H95 M-95 101H-8M8 101H95" stroke="url(#foil)" opacity=".68" stroke-width=".8"/>
+   <use href="#star" x="-5" y="-63" width="10" height="10"/>
+   <use href="#star" x="-5" y="96" width="10" height="10"/>
+   <g class="entry" style="--i:0"><text x="-109" y="-25" fill="#c2cede" letter-spacing="1.55" font-size="13">所属机构</text><text x="110" y="-25" text-anchor="end" fill="#fff9ed" font-size="16" letter-spacing="1.7">焕新科技</text></g>
+   <g class="entry" style="--i:1"><text x="-109" y="11" fill="#c2cede" letter-spacing="1.55" font-size="13">员工姓名</text><text x="110" y="11" text-anchor="end" fill="#fff9ed" font-size="19" letter-spacing="1.7" data-player>玩家</text></g>
+   <g class="entry" style="--i:2"><text x="-109" y="47" fill="#c2cede" letter-spacing="1.55" font-size="13">访问权限</text><text x="110" y="47" text-anchor="end" fill="#fff9ed" font-size="16" letter-spacing="1.7">董事长办公室</text></g>
+   <g class="entry" style="--i:3"><text x="-109" y="83" fill="#c2cede" letter-spacing="1.55" font-size="13">授权有效期</text><text x="110" y="83" text-anchor="end" fill="#ffe0aa" font-size="16" letter-spacing="1.7">无限</text></g>
+   <text x="2" y="129" text-anchor="middle" fill="currentColor" font-size="11" letter-spacing="4">银非集团</text>
+  </g>
+ </svg>
+</div>
+<div id="chrono" aria-hidden="true">
+ <div id="reelL" class="reel"><b><span data-player>玩家</span>　／　木屋</b><img src="door.jpg"><img src="snowman.jpg"><img src="palm.jpg"></div>
+ <div id="reelR" class="reel"><b>顾时夜　／　雪山</b><img src="arrival.jpg"><img src="tea.png"><img src="sun.jpg"></div>
+ <div class="meridian"></div>
+ <div id="dial">
+  <svg class="face" viewBox="-210 -210 420 420" stroke="currentColor" fill="none">
+   <circle r="202" opacity=".54" stroke-dasharray="1 4.29"/><circle r="194" opacity=".35"/>
+   <circle r="167" stroke-dasharray="1.3 7.444" stroke-width="7"/>
+   <circle r="151" opacity=".5"/><circle r="145" opacity=".28"/>
+   <g id="hours"></g>
+   <g class="handA"><path d="M0 -190 V-98 M0 190V98"/><path d="M-5 -189L0 -198L5 -189Z" fill="currentColor"/><circle r="107" opacity=".54" stroke-dasharray="112 32 3 5"/></g>
+   <g class="handB"><circle r="181" stroke-width="2" stroke-dasharray="214 411 12 8 3 24"/><path d="M0 -180V-116"/><use href="#star" x="-10" y="-190" width="20" height="20"/></g>
+   <g opacity=".7"><path d="M-209 0h64m290 0h64M0 -209v64M0 145v64"/></g>
+  </svg>
+  <div id="hourglass">
+ <svg viewBox="0 0 160 200" fill="none" stroke="currentColor">
+ <defs><linearGradient id="bowl"><stop stop-color="#a7edff" stop-opacity=".36"/><stop offset=".22" stop-color="#82bbef" stop-opacity=".08"/><stop offset=".76" stop-color="#559cbe" stop-opacity=".12"/><stop offset="1" stop-color="#deefff" stop-opacity=".51"/></linearGradient></defs>
+ <path id="vessel" d="M24 14 Q24 68 69 91 Q80 99 69 109 Q24 132 24 186 H136 Q136 132 91 109 Q80 99 91 91 Q136 68 136 14Z" fill="url(#bowl)" stroke-width="1.4"/>
+ <path d="M17 8H143M17 192H143M31 24Q35 68 75 90M129 177Q126 131 85 110" stroke-width="2.5"/>
+ <path d="M24 14L91 109M136 186L69 91M136 14L69 109M24 186L91 91" opacity=".3"/>
+ </svg><canvas id="sand" width="320" height="400"></canvas></div><div class="elapsed"><small>逆流的时间</small><strong id="year">10</strong><small>Y E A R S</small></div>
+ </div>
+</div>
+<div id="contact" aria-hidden="true"><span><span data-player>玩家</span></span><i></i><svg><use href="#infinite"/></svg><i></i><span>顾时夜</span></div>
+<div id="trace" aria-hidden="true"></div>
+<div id="memory" aria-hidden="true"><i></i><span>此 情 久 长</span><small>REUNION</small></div>
+<section id="wish">
+ <div class="kicker">育才街道　／　十年之间</div>
+ <h2>我想见你。</h2>
+ <div class="years"><i></i></div><div class="interval">01　<span>十 年</span>　10</div>
+</section>
+<button id="hand" aria-label="轻触掌心，相见"><div id="ring"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
+ <circle cx="50" cy="50" r="47" stroke-dasharray="1 4.907"/><path d="M8 50a42 42 0 0 1 42-42m42 42a42 42 0 0 1-42 42"/><circle cx="50" cy="50" r="35" opacity=".65" stroke-width=".7"/></svg>
+ <svg class="spark"><use href="#star"/></svg></div><span>轻触掌心</span></button>
+<div id="ripple"></div>
+<div id="voice" aria-live="polite"></div>
+<div id="paper" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H94L81 100H0Z" fill="#fbf6eb"/><path d="M95 0L82 100 M96 0L83 100" stroke="#f7d797" fill="none" stroke-width=".16"/></svg></div>
+<section id="home">
+ <div class="kicker">INFINITE　 /　 PRIVATE</div>
+ <h1><span data-player>玩家</span>，欢迎回来。</h1>
+ <div class="quote">“ 来日方长，等你回来就是。 ”</div>
+ <nav aria-label="归来"></nav>
+</section>
+<div id="panorama" aria-hidden="true"></div><button id="turnMountain"><span><svg><use href="#star"/></svg></span><b>走近</b></button><div id="sunrise" aria-hidden="true"><svg viewBox="0 0 360 128"><path d="M0 114H360 M32 114Q180 -90 328 114" fill="none" stroke="currentColor" stroke-dasharray="2 5"/><path d="M32 114Q180 -90 328 114" fill="none" stroke="currentColor" pathLength="1" class="rise"/><circle r="6" cx="180" cy="12" fill="currentColor"/></svg></div>
+<section id="brief">
+ <div id="stampTea">銀非</div>
+ <div id="call"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 6L16 5 22 17 17 22Q20 29 27 32L32 27 44 33 42 40Q40 44 35 43Q11 39 5 14Q4 9 10 6Z"/></svg></div>
+ <svg id="flake" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3"><g id="branch"><path d="M60 60V7M44 20L60 35L76 20M51 10L60 19L69 10M40 48L60 38L80 48"/></g><use href="#branch" transform="rotate(60 60 60)"/><use href="#branch" transform="rotate(120 60 60)"/><use href="#branch" transform="rotate(180 60 60)"/><use href="#branch" transform="rotate(240 60 60)"/><use href="#branch" transform="rotate(300 60 60)"/></svg>
+ <div class="kicker" id="place"></div><h2 id="line"></h2><button id="answer">轻触回应 <svg><use href="#arrow"/></svg></button>
+</section>
+<footer>
+ <div id="chapter"><svg><use href="#star"/></svg><span></span></div>
+ <div id="scenes"><button id="infiniteReplay" data-replay title="重播完整开场">银非集团</button><button data-scene="dawn">日出</button><button data-scene="tea">早茶</button><button data-scene="snow">初雪</button><button data-scene="night">晚安</button></div>
+ 
+</footer>
+<div id="remaining"></div><div id="flash"></div>
+<script src="../slots.js"></script><script src="chronograph.js"></script><script src="glass.js"></script>
+</body></html>

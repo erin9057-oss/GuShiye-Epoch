@@ -1,0 +1,9 @@
+/Media/
+/build/
+*.zip
+*.app/
+*.dmg
+.DS_Store
+._*
+*.log
+

@@ -1,0 +1,200 @@
+/* I · The full ledger stays readable after its last row arrives. */
+.boot #art #sky{animation-duration:9.6s}
+.boot #ledger{margin-top:0}
+.boot .rows{height:auto;mask-image:none}
+.boot #roll{transform:none!important}
+.boot .row{animation:register .54s var(--ease) both;animation-delay:calc(.56s + var(--n)*.64s)}
+.row:nth-child(1){--n:0}.row:nth-child(2){--n:1}.row:nth-child(3){--n:2}.row:nth-child(4){--n:3}.row:nth-child(5){--n:4}.row:nth-child(6){--n:5}
+@keyframes register{from{opacity:0;transform:translateY(100%);clip-path:inset(0 75% 0 0)}to{clip-path:inset(0)}}
+#reading{display:none;position:fixed;bottom:3.9vh;left:50%;transform:translateX(-50%);align-items:center;color:var(--gold);gap:1.85em;z-index:4}
+.boot #reading{display:flex}
+#reading button{letter-spacing:.16em;font-size:1em}
+#reading span{display:inline-block;width:1.35em;font-family:var(--mono)}
+#reading svg{width:1.25em}
+.boot .bar i{animation:meter 9s linear both;position:relative}
+.boot .bar i:after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;background:#fff4ce;box-shadow:0 0 10px #ffe1a8}
+.boot.held .bar i,.boot.held #needle,.boot.held #engrave,.boot.held #sky{animation-play-state:paused}
+.boot #needle{animation-duration:9s}
+.boot #seal:before,.boot #seal:after{content:'';position:absolute;inset:1%;border:1px solid #ebd6b940;clip-path:polygon(0 0,7% 0,7% 7%,0 7%,0 93%,7% 93%,7% 100%,0 100%);animation:bracket .9s .2s var(--ease) both}
+.boot #seal:after{rotate:180deg}
+@keyframes bracket{from{opacity:0;transform:translateX(11%)}}
+/* II · An escapement carries the point of contact from the centre to the glass. */
+#chrono,#paper,#contact,#trace,#memory,#sunrise{position:fixed;pointer-events:none}
+#chrono{inset:0;display:none;color:#e7e6d5}
+.rewind #chrono,.play #chrono{display:block}
+.rewind #shade{background:radial-gradient(ellipse at center,#07131cef 10%,#0c2231df 49%,#050e19fa 100%)}
+.rewind #art #sky{transform:scale(1.3)}
+.rewind #brand,.play #brand,.play time{opacity:0}
+.meridian{position:absolute;top:50%;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#8fc9e4 17%,transparent 42%,transparent 58%,#8fc9e4 83%,transparent);animation:meter .77s var(--ease) both}
+#dial{position:absolute;top:50%;left:50%;width:min(72vh,54vw);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}
+.rewind #dial{animation:wind 4s both}
+@keyframes wind{0%{opacity:0;transform:translate(-50%,-50%) scale(1.33)}16%{opacity:1;transform:translate(-50%,-50%) scale(.95)}80%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.04)}}
+.face{position:absolute;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #529daf55)}
+.handA,.handB{transform-origin:0 0}
+.rewind .handA{animation:unwind 2.95s cubic-bezier(.55,.05,.25,1) both;color:#fff0c4}
+.rewind .handB{animation:unwind 2.85s .1s ease-in-out reverse both;color:#8edbfb}
+@keyframes unwind{from{transform:rotate(42deg)}to{transform:rotate(-720deg)}}
+.elapsed{text-align:center;font:clamp(11px,.88vw,18px) var(--mono);letter-spacing:.25em;color:#f9e2b5}
+.elapsed small{font-size:1em}
+.elapsed strong{display:block;font:400 min(16vh,12vw)/1.1 Didot,serif;letter-spacing:-.045em;color:#f7fbff;margin:.04em 0 .12em;font-variant-numeric:lining-nums tabular-nums}
+.reel{position:absolute;top:50%;width:14vw;display:grid;gap:1.3vh;transform:translateY(-50%);font:.9em var(--mono);letter-spacing:.15em;color:var(--gold)}
+.reel b{font-weight:400;border-bottom:1px solid #acd4e088;padding-bottom:.78em}
+.reel img{width:100%;height:13vh;object-fit:cover;filter:grayscale(.58) sepia(.16);opacity:.76;border-inline:1px solid #ebd296}
+#reelL{left:7vw;animation:spool 3.2s both}
+#reelR{right:7vw;text-align:right;animation:spool 3.2s both;--dir:-1}
+@keyframes spool{0%,6%{opacity:0;clip-path:inset(40% 0);transform:translateY(calc(-50% + var(--dir,1)*16vh))}30%,78%{opacity:1;clip-path:inset(0);transform:translateY(-50%)}100%{opacity:0;transform:translateY(calc(-50% - var(--dir,1)*14vh))}}
+.play .reel,.play .meridian,.play .elapsed{display:none}
+.play #dial{animation:land 4.6s cubic-bezier(.35,0,.25,1) both}
+@keyframes land{
+ 0%{opacity:.95;transform:translate(-50%,-50%) scale(1.04)}
+ 20%{opacity:.46;transform:translate(-50%,-50%) scale(1.62) rotate(-24deg)}
+ 42%{opacity:.12;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.9) rotate(-37deg)}
+ 70%{opacity:.2;left:var(--palm);top:var(--yp,70%);transform:translate(-50%,-50%) scale(.6) rotate(-88deg)}
+ 100%{opacity:.95;left:var(--palm);top:var(--yp,70%);transform:translate(-50%,-50%) scale(.195) rotate(-180deg)}
+}
+.play #art #approach{animation:iris 1.04s var(--ease) both}
+@keyframes iris{from{clip-path:circle(16vmin at 50% 50%)}to{clip-path:circle(77% at 50% 50%)}}
+.play #art #sky{filter:brightness(.36)}
+/* III · contact */
+.wait #wish{left:8.2vw;top:48%}
+.wait #wish h2{animation:pen 1.45s .1s both}
+@keyframes pen{from{clip-path:inset(0 100% 0 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+.wait .years{width:100%;animation:meter 1.3s var(--ease) both}
+.interval{margin-top:.9em;display:flex;justify-content:space-between;color:var(--gold);font:.83em var(--mono);letter-spacing:.22em}
+#contact,#trace,#memory{display:none}
+.wait #contact,.join #contact{display:flex;top:16%;left:50%;transform:translateX(-50%);align-items:center;gap:1.28em;font:.95em var(--title);letter-spacing:.35em;color:#f5deb3;white-space:nowrap;text-shadow:0 2px 5px #020915}
+#contact svg{width:3em;height:2em}
+#contact i{width:6vw;height:1px;background:linear-gradient(90deg,#f8dea230,#f8dea2)}
+#contact i:nth-last-child(2){rotate:180deg}
+.wait #contact i{animation:meter 1.2s var(--ease) both}
+.join #contact{animation:merge 1.36s var(--ease) both}
+@keyframes merge{to{opacity:0;gap:0;transform:translate(-50%,3vh) scale(.7)}}
+.join #trace{display:flex;bottom:9%;left:35%;width:30%;height:3.3vh;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#ffda97 var(--spoken,0%),#f2efe654 var(--spoken,0%));mask-image:none}
+#trace i{width:.32%;background:currentColor}
+.join #trace{background:none;overflow:hidden;color:#ead9c287}
+.join #trace{background:linear-gradient(90deg,#ffdfa5 var(--spoken,0%),#ccc4b48c var(--spoken,0%));mask:url(trace.svg) center/100% 100% no-repeat}
+#trace i{display:none}
+.road #memory{display:flex;right:5.6%;top:24%;flex-direction:column;align-items:center;gap:1.2em;color:#ffeaca;text-shadow:0 1px 7px #000;animation:reunion 6.6s both}
+#memory span{writing-mode:vertical-rl;font:1.42em var(--title);letter-spacing:.2em}
+#memory i{height:12vh;width:1px;background:linear-gradient(transparent,#ffeaca)}
+#memory small{writing-mode:vertical-rl;letter-spacing:.34em;font:.78em var(--mono)}
+@keyframes reunion{0%,9%{opacity:0;clip-path:inset(0 0 100%)}37%,74%{opacity:1;clip-path:inset(0)}100%{opacity:0;transform:translateY(-2em)}}
+/* IV · An ivory pass opens at the car window. */
+#paper{inset:0 auto 0 0;width:54%;display:none;filter:drop-shadow(18px 0 40px #140e2024)}
+#paper svg{width:100%;height:100%;opacity:.973}
+.home #paper{display:block;animation:cut .95s var(--ease) both}
+@keyframes cut{from{clip-path:polygon(0 0,10% 0,-6% 100%,0 100%)}to{clip-path:polygon(0 0,104% 0,100% 100%,0 100%)}}
+.home #shade{background:linear-gradient(180deg,#170f2725,transparent 28%,transparent 60%,#110b28ad)}
+.home #brand,.home #brand small,.home #chapter,.home #home{color:#242538;text-shadow:none}
+.home #brand svg{filter:brightness(.62) saturate(1.42)}
+.home #chapter svg,.home #home .kicker,.home nav svg,.home .quote{color:#895d25}
+.home #home{width:33vw;top:49%;margin:0}
+.home #home h1{font-size:3.15vw;letter-spacing:.02em;margin:.35em 0 .34em}
+.home .quote{font-size:1.09em;letter-spacing:.13em}
+.home #home nav{display:grid;gap:0;margin-top:4.5vh;border-bottom:1px solid #946c354f;animation:none}
+.home nav button{border-top:1px solid #946c354f;display:flex;align-items:center;gap:1.1em;width:100%;min-height:7.7vh;padding:.76em .4em;animation:pass .76s .45s var(--ease) both}
+.home nav button:nth-child(2){animation-delay:.57s}
+.home nav button:nth-child(3){animation-delay:.68s}
+@keyframes pass{from{opacity:0;transform:translateX(-2em)}}
+.home nav svg{margin:0;width:1.65em;height:1.65em}
+.home nav span{margin:0 0 0 auto;color:#585867}
+.home nav button:before{content:'↗';order:5;font-size:1.18em}
+.home nav button:is(:hover,:focus-visible){background:#bb98611a;color:#7b5310}
+.home nav button:after{background:#97743a}
+.home #scenes{left:64%;text-shadow:0 0 7px black;gap:0}
+.home #scenes button{padding:0 .87em}
+.home #remaining{height:3px;background:#cda461}
+.home #art #day{animation:passPhoto 10s var(--ease) both;left:31%;width:69%;object-position:51% center}
+@keyframes passPhoto{from{transform:scale(1.08)}to{transform:scale(1.005)}}
+/* The four short encounters use the same type and metal but different silhouettes. */
+#sunrise,#call,#stampTea,#flake{display:none}
+.brief[data-scene=dawn] #sunrise{display:block;left:7vw;top:29%;width:24vw;color:#ffe2bc}
+#sunrise svg{width:100%;height:auto;overflow:visible}
+#sunrise .rise{stroke-dasharray:1;animation:horizon 3.6s var(--ease) both}
+@keyframes horizon{from{stroke-dashoffset:1}to{stroke-dashoffset:.5}}
+#sunrise circle{filter:drop-shadow(0 0 8px #ffedbb);animation:light 2s ease both}
+@keyframes light{from{transform:translateY(86px);opacity:0}}
+.brief[data-scene=dawn] #brief{top:65%}
+.brief[data-scene=tea] #brief{left:7vw;top:46%;padding:3.4vh 2vw 3.5vh 2.7vw;background:#f7ead0f5;box-shadow:0 12px 52px #2e150d42;color:#332318;text-shadow:none;border-left:4px double #a67c3d;animation:unfold .85s var(--ease) both}
+.brief[data-scene=tea] #brief:after{content:'';position:absolute;inset:7px;border:1px solid #b18c596e;pointer-events:none}
+@keyframes unfold{from{clip-path:inset(0 0 98% 0)}to{clip-path:inset(0)}}
+.brief[data-scene=tea] #stampTea{display:inline-block;color:#a4412d;border:2px solid currentColor;font:1.1em var(--title);padding:.2em;margin-bottom:3vh;animation:imprint .5s .55s var(--ease) both;rotate:-5deg}
+@keyframes imprint{from{opacity:0;transform:scale(1.8)}}
+.brief[data-scene=tea] #line{font-size:3vw}
+.brief[data-scene=tea] :is(#answer,#place){color:#805329;border-color:#805329}
+.brief[data-scene=night] #call{display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:4.2em;height:4.2em;position:relative;margin:0 auto 2.6em}
+#call svg{width:51%;height:51%}
+#call:before,#call:after{content:'';position:absolute;inset:0;border:1px solid #fff2bc77;border-radius:50%;animation:wave 2.3s ease-out infinite}
+#call:after{animation-delay:1s}
+.brief[data-scene=night] #brief{left:4vw;top:55%;width:28vw;text-align:center}
+.brief[data-scene=night] #place{justify-content:center}
+.brief[data-scene=night] #place:before{display:none}
+.brief[data-scene=night] #shade{background:linear-gradient(90deg,#0e101fe8,#111934a3 22%,transparent 47%),linear-gradient(0deg,#070817c7,transparent 42%)}
+.brief[data-scene=snow] #flake{display:block;color:#fff3df;width:6.4em;height:6.4em;margin-bottom:2em;animation:frost 2.7s ease-out both}
+@keyframes frost{from{stroke-dasharray:0 150;opacity:.25;transform:rotate(-22deg)}to{stroke-dasharray:150 150}}
+.brief[data-scene=snow] #brief{left:7vw;top:66%}
+.brief[data-scene=snow] #shade{background:linear-gradient(90deg,#0b152ccc,transparent 54%),linear-gradient(0deg,#070817cc,transparent 42%)}
+@media(max-aspect-ratio:8/5){.play #dial{--yp:69%}.home #home{width:35vw}.home #scenes{left:62%}.reel img{height:11vh}}
+@media(max-width:980px){.home #scenes{left:59%}.home #scenes button{padding:0 .44em}.home nav button{min-height:44px}.home nav span{font-size:10px}}
+@media(max-height:600px){.boot .row{height:2.05em}.home nav button{padding:.35em 0}.home #home h1{font-size:3vw}.home #home nav{margin-top:2.5vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.boot .bar i{transform:none}}
+/* Two currents share one narrow waist. */
+#hourglass{position:absolute;left:36%;top:32.5%;width:28%;height:35%;filter:drop-shadow(0 0 12px #8edff56b)}
+#hourglass svg,#sand{position:absolute;inset:0;width:100%;height:100%}
+.rewind #hourglass{animation:vanish 3.25s var(--ease) both}
+@keyframes vanish{0%{opacity:0;transform:scale(.7)}19%,78%{opacity:1;transform:none}100%{opacity:0;transform:scale(.24)}}
+.play #hourglass{display:none}
+.rewind .elapsed{position:absolute;display:flex;align-items:center;gap:1em;top:103%;white-space:nowrap;animation:vanish 3.45s both}
+.elapsed strong{font-size:4vh;margin:0;min-width:1.1em}
+.rewind #dial:before{content:'';position:absolute;inset:25%;border-radius:50%;background:url(approach-cover.jpg) center/auto 200% no-repeat;box-shadow:0 0 36px #9ed9f95c;animation:aperture 1.13s 2.87s var(--ease) both}
+@keyframes aperture{from{opacity:0;transform:scale(.03)}to{opacity:1;transform:scale(1)}}
+.impact,.shard,.passage,#panorama{position:fixed;pointer-events:none}
+.impact{z-index:11;color:#fff4d0;width:104px;height:104px;margin:-52px;animation:ping .82s ease-out both;filter:drop-shadow(0 0 6px #ffdd99)}
+.impact svg{width:100%;height:100%}
+.impact i{position:absolute;top:50%;left:50%;width:2px;height:6px;background:currentColor}
+@keyframes ping{0%{transform:scale(.12);opacity:1}35%{opacity:.97;transform:scale(.82)}100%{opacity:0;transform:scale(1.24)}}
+.shard{width:1.8vh;height:4vh;z-index:5;background:linear-gradient(126deg,#c4f1ff80,#fff7da,#a6e7ff45);clip-path:polygon(12% 0,100% 36%,31% 100%,0 60%)}
+.passage,#panorama{inset:0;z-index:6;overflow:hidden}
+.passage>div,#panorama{height:100%;background-size:cover;background-position:60% center}
+#panorama{opacity:0;z-index:2}
+#turnMountain{display:none;position:fixed;left:61.5%;top:46%;transform:translate(-50%,-50%);width:18vh;height:28vh;text-align:center;z-index:1;color:#fffaf0;text-shadow:0 1px 6px #091421,0 1px 12px #091421}
+.brief[data-scene=dawn] #turnMountain{display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:.48em}
+.brief[data-side=peak] #turnMountain{left:68%;top:52%;height:40vh;width:24vh}
+#turnMountain b{font:1.02em var(--title);letter-spacing:.28em}
+#turnMountain span{width:2.6em;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #fff6dbcc;background:#0d203a40;position:relative;transition:transform .33s var(--ease)}
+#turnMountain span:before{content:'';position:absolute;inset:0;border:1px solid white;border-radius:50%;animation:wave 2.3s infinite}
+#turnMountain:hover span{transform:scale(1.24)}
+#turnMountain,#sunrise{transition:opacity .4s}
+body[data-crossing] :is(#brief,#turnMountain,#sunrise){opacity:0!important;transition:opacity .23s}
+.brief[data-scene=dawn] #art #vista{animation:none}
+.brief[data-scene=night] #art #vista{width:59vw;height:27vw;top:50%;left:36vw;translate:0 -50%;object-fit:cover;animation:none;box-shadow:0 0 0 7px #e7dcc3,0 0 0 8px #8f7449,0 18px 58px #030311a6;rotate:-2deg}
+.brief[data-scene=night] #art #sky{filter:blur(14px) brightness(.36)}
+.brief[data-scene=night] #shade{background:linear-gradient(90deg,#081626bd,transparent 47%)}
+#ice{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 60% 35%,#415675,#101c36 60%,#081423)}
+#ice svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ice polygon{transform-box:fill-box;transform-origin:center;stroke:#ecf7ff;stroke-width:1px;stroke-opacity:.74}
+#ice img{position:absolute;top:47%;left:50%;width:min(59vw,106vh);transform:translate(-50%,-50%);border:1vh solid #f4f0e3;border-bottom-width:4vh;box-shadow:0 2vh 6vh #03091885}
+.reply #voice{z-index:4}
+@media(max-aspect-ratio:8/5){#turnMountain{left:62%}.brief[data-side=peak] #turnMountain{left:69%}}
+.wait{cursor:default}
+.boot.held .row{animation-play-state:paused}
+#ice svg{filter:drop-shadow(0 .6vh 1vh #0d1b2a80)}
+
+
+/* The inner engraving opens into the personal pass. Only the boot scene owns it. */
+#accessSeal{font-family:"PingFang SC",sans-serif}
+.boot #accessSeal{animation:unseal .68s 1.85s var(--ease) both}
+.boot #accessSeal .entry{animation:passEntry .46s calc(2.16s + var(--i)*.16s) var(--ease) both}
+.boot.held #accessSeal,.boot.held #accessSeal .entry{animation-play-state:paused}
+@keyframes unseal{from{opacity:0;clip-path:circle(0% at center)}to{opacity:1;clip-path:circle(73% at center)}}
+@keyframes passEntry{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.home nav button b{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:19vw}
+.home nav button svg,.home nav button span{flex:none}
+.home nav .keepsake{display:flex;gap:1.1em;align-items:center;border-top:1px solid #946c354f;min-height:7.7vh;padding:.55em .4em;animation:pass .74s var(--ease) both}
+.home nav .keepsake:nth-child(2){animation-delay:.12s}
+.home nav .keepsake:nth-child(3){animation-delay:.24s}
+.home nav .keepsake b{font:1.18em var(--title);letter-spacing:.19em}
+.home nav .keepsake span{letter-spacing:.13em;font:.8em var(--mono)}
+.home nav .keepsake svg,.home nav button svg{stroke:#916729;fill:none}
+@media(prefers-reduced-motion:reduce){.home nav .keepsake{animation:none}}

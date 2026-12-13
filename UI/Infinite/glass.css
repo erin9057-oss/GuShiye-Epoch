@@ -1,0 +1,128 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070e1b;color:#fffcf1;cursor:default;user-select:none;-webkit-user-select:none;--gold:#e9cca0;--ink:#08121f;--left:7vw;--mono:Menlo,monospace;--title:"Songti SC",serif;--ease:cubic-bezier(.22,1,.36,1);--edge:max(4.8vh,calc(var(--safe,0px) + 12px));font:clamp(13px,1.02vw,19px)/1.45 "PingFang SC",sans-serif}
+button{border:0;background:none;cursor:pointer;color:inherit;font:inherit;padding:0;min-height:44px;touch-action:manipulation;transition:color .2s,background .2s,opacity .2s;outline-offset:4px}
+button:hover,button:focus-visible{color:#ffdfa2}button:focus-visible{outline:1px solid currentColor}
+button:active{opacity:.65}
+svg{width:1.45em;height:1.45em;vertical-align:middle}
+#art,#art>*,#shade,#glass,canvas,#flash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#art>*{object-fit:cover;object-position:54% center;opacity:0;transition:opacity .35s}
+#art #sky,.play #art #approach,.wait #art #palm,.join #art #promise,.road #art #return,.home #art #day,.brief #art #vista,.reply #art #vista{opacity:1}
+#art #sky{transform:scale(1.06);transition:transform 5s ease-out}
+.boot #art #sky{transform:none;animation:inSky 4.1s ease-out both}
+@keyframes inSky{from{transform:scale(1.09)}}
+#art #approach,#art #palm,#art #promise{transition:none}
+.join #art #palm,.road #art #promise,.home #art #return{opacity:1}
+#art #return{object-position:55% center;transition:opacity .38s}
+#art #day{object-position:56% 44%;transition:opacity 1s}
+.home #art #day{animation:settle 9s var(--ease) both}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1.005)}}
+#art #vista,#art #near{object-position:60% 50%;transition:opacity .8s}
+[data-scene="snow"] #art #vista,[data-scene="night"] #art #vista{object-position:48% 50%}
+.brief #art #vista{animation:settle 18s var(--ease) both}
+.reply[data-scene="dawn"] #art #near{opacity:1}
+#shade{background:linear-gradient(90deg,#050e1bf7 0%,#061427da 35%,#08142260 77%),linear-gradient(#08132277,transparent 30%,#06142799);transition:opacity .65s}
+#glass{background:linear-gradient(180deg,#02091daa,transparent 20%,transparent 76%,#030917bf),linear-gradient(90deg,#050e1b42,transparent 56%);opacity:.8}
+.boot #glass{opacity:.5}.play #shade,.join #shade,.road #shade,.reply #shade{opacity:0}
+.wait #shade{opacity:.64;mask-image:linear-gradient(90deg,black,transparent 60%)}
+.home #shade,.brief #shade{background:linear-gradient(90deg,#08131ef5,#091827b8 26%,#14223633 55%,transparent 70%);animation:fadeIn .7s both}
+.brief[data-scene="snow"] #shade,.brief[data-scene="night"] #shade{background:linear-gradient(90deg,#100d22d9,transparent 57%),linear-gradient(0deg,#09091ad9,transparent 41%)}
+#weather{opacity:.82;transition:opacity .65s}.play #weather{opacity:.4}.join #weather{opacity:.36}.road #weather{opacity:0}
+header,footer{position:fixed;left:5.1vw;right:5.1vw;display:flex;align-items:center;justify-content:space-between;text-shadow:0 1px 9px #0006;z-index:5;pointer-events:none}
+header{top:var(--edge)}footer{bottom:3.9vh}header button,footer button{pointer-events:auto}
+#brand,.tools,#chapter,#exit,#scenes{display:flex;align-items:center;gap:1em}
+#brand{font:400 clamp(20px,1.85vw,36px)/1 "Didot","Bodoni 72","Times New Roman",serif;letter-spacing:.075em;gap:.56em;transition:opacity .42s}
+#brand svg{width:2.26em;height:1.85em}
+#brand small{display:block;margin-top:.42em;color:var(--gold);font:600 .47em/1.1 var(--title);letter-spacing:.68em;text-align:center;padding-left:.68em}
+time,.kicker,.meta,#chapter{font:clamp(11px,.88vw,17px) var(--mono);letter-spacing:.12em}
+.tools{gap:1.25em}time{font-variant-numeric:tabular-nums;color:#fff}
+#sound{width:46px;border-radius:50%;background:#06132555;display:grid;place-items:center}
+#sound:hover{background:#07162a99}#off,.muted #on{display:none}.muted #off{display:block}
+#exit{font-weight:500;gap:.85em;letter-spacing:.14em;padding-left:12px}#exit svg,#answer svg{transition:transform .3s var(--ease)}
+#exit:hover svg,#answer:hover svg{transform:translateX(4px)}
+#chapter{gap:.85em;color:#fff1db}#chapter svg{width:1.1em;color:var(--gold)}
+#chapter span{font-family:"PingFang SC",sans-serif;letter-spacing:.24em}
+.join #brand,.road #brand,.road time,.join time,.road #chapter,.join #chapter{opacity:0}
+section{position:fixed;left:var(--left);top:50%;transform:translateY(-50%);pointer-events:none;opacity:0;transition:opacity .38s}
+section button{visibility:hidden}
+.boot #ledger,.wait #wish,.home #home,.brief #brief{opacity:1}
+.home #home button,.brief #answer{visibility:visible;pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:1.08em;color:var(--gold);font-weight:500;letter-spacing:.26em}
+.kicker:before{content:"";width:3.85em;height:1px;background:currentColor}
+h1,h2{font:500 clamp(40px,4.35vw,100px)/1.32 var(--title);margin:.29em 0 .46em;letter-spacing:.1em}
+h2{font-size:clamp(32px,3.72vw,80px)}
+#ledger{width:33vw;margin-top:1.6vh}
+.bar{height:1px;background:#d9e5fd3d}.bar i{display:block;width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,#9f8244,#ffe8bd);box-shadow:0 0 9px #efbe67bb;animation:meter 3.32s both}
+@keyframes meter{from{transform:scaleX(0)}}
+.rows{font:clamp(13px,1.05vw,22px)/1 var(--mono);height:10.25em;overflow:hidden;margin:.65em 0;mask-image:linear-gradient(transparent,#000 21%,#000)}
+#roll{transform:translateY(7.68em);transition:transform .41s var(--ease)}
+.row{height:2.56em;display:flex;align-items:center;gap:1em;color:#f0f5fc}
+.row em{font:normal .73em var(--mono);color:#aec2d6}
+.row:after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#b4c7dc77 0 1px,transparent 1px 5px)}
+.row b{order:2;font-size:.84em;letter-spacing:.1em;color:#f1c190;font-weight:400}
+.row b.live{color:#a8e2d3}.row b.live:before{content:"";display:inline-block;width:.45em;height:.45em;background:#a8e2d3;border-radius:50%;margin-right:.7em;box-shadow:0 0 9px #a8e2d3}
+.meta{display:flex;justify-content:space-between;border-top:1px solid #dae2f238;padding-top:1.2em;color:#c8d4df;font-size:clamp(10px,.8vw,15px)}
+#source{font-family:"PingFang SC"}
+#seal{position:fixed;left:71%;top:50%;width:min(43vw,69vh);aspect-ratio:1;transform:translate(-50%,-50%) scale(.7);opacity:0;color:var(--gold);transition:transform .75s var(--ease),opacity .48s;pointer-events:none;background:radial-gradient(circle,#09192dec 0%,#0d1f34d4 32%,#0b1929cc 57%,transparent 69%)}
+.boot #seal{transform:translate(-50%,-50%);opacity:1;animation:stamp 1.25s var(--ease) both}
+@keyframes stamp{from{transform:translate(-50%,-50%) scale(.73) rotate(-30deg);opacity:0}}
+#plate,#ring>svg:first-child{width:100%;height:100%;font-family:var(--mono);overflow:visible}
+#needle,#engrave{animation:turn 4.1s cubic-bezier(.28,.56,.39,1) both;transform-origin:0 0}#engrave{animation:turn 50s linear infinite reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+#hand{position:fixed;top:70%;left:64%;width:clamp(86px,14vh,160px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:0;visibility:hidden;color:#fff2d7;transition:opacity .24s}
+.wait #hand{visibility:visible;opacity:1;animation:fadeIn .48s both}
+#ring{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 42px #eef7ff24,0 0 35px #ffe5ae26;transition:transform .3s var(--ease)}
+#ring svg:first-child{animation:turn 18s linear infinite}
+#ring:after{content:"";position:absolute;inset:6%;border:1px solid #fffada9c;border-radius:50%;animation:wave 2.4s ease-out infinite}
+#hand:hover #ring{transform:scale(1.1)}.spark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30%;height:30%;filter:drop-shadow(0 0 12px #ffecae)}
+#hand span{position:absolute;top:114%;white-space:nowrap;left:50%;transform:translateX(-50%);font-size:1.07em;letter-spacing:.32em;text-shadow:0 1px 8px black;color:white}
+#ripple{position:fixed;width:18vmin;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:radial-gradient(circle,#fff9d955,transparent 42%,#fff0bf2a 69%,#fffbd6cc 70%,transparent 71%)}
+.join #ripple{animation:touch 1.05s ease-out both}
+@keyframes touch{0%{opacity:1;transform:translate(-50%,-50%) scale(.12)}100%{opacity:0;transform:translate(-50%,-50%) scale(5)}}
+@keyframes wave{to{transform:scale(1.72);opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.years{height:10px;width:14vw;background:repeating-linear-gradient(90deg,var(--gold) 0 1px,transparent 1px 11%);opacity:.8}
+.years i{display:block;height:1px;position:relative;top:50%;background:var(--gold)}
+#voice{position:fixed;bottom:12.8%;width:100%;text-align:center;font:500 clamp(21px,2vw,42px) var(--title);text-shadow:0 1px 8px black,0 0 24px black;letter-spacing:.14em}
+#voice:not(:empty){animation:fadeIn .25s both}
+#home{margin-top:3vh}#home h1{font-size:clamp(34px,3.65vw,86px);letter-spacing:.045em;margin-bottom:.46em}
+.quote{font:500 1.21em var(--title);letter-spacing:.16em;color:#fff3dc}
+nav{display:flex;margin-top:6.1vh;gap:1.4vw}
+nav button{position:relative;text-align:left;border-top:1px solid #e9cca09c;padding:1.2em 0 .7em;width:10vw;min-width:108px}
+nav button:after{content:"";position:absolute;top:-1px;left:0;width:0;height:2px;background:#fff0cb;transition:width .33s var(--ease)}
+nav button:hover:after,nav button:focus-visible:after{width:100%}
+nav svg{display:block;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;width:2em;height:2em;margin-bottom:.72em}
+nav b{font-size:1.16em;font-weight:500;letter-spacing:.05em}nav span{display:block;font-size:.91em;color:#e3e7eb;margin-top:.32em;letter-spacing:.08em}
+.home #home>*,.wait #wish>*,.brief #brief>*,.boot #ledger h1{animation:lift .78s .16s var(--ease) both}
+.home #home h1{animation-delay:.32s}.home #home .quote{animation-delay:.48s}.home #home nav{animation-delay:.6s}
+@keyframes lift{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+#scenes{position:absolute;left:50%;transform:translateX(-50%);display:none;gap:.4em}
+.home #scenes,.brief #scenes{display:flex}
+#scenes button{letter-spacing:.16em;padding:0 1.1em;color:#fff;text-shadow:0 1px 6px #121829}
+#scenes button:hover,#scenes button[aria-current=true]{color:#ffdb96}
+#scenes button[aria-current=true]{box-shadow:inset 0 -1px #ffdb96}
+#remaining{height:2px;position:fixed;bottom:0;background:var(--gold);width:100%;transform-origin:left;opacity:0}
+.home #remaining{opacity:.85;animation:leave 7s linear both}
+@keyframes leave{to{transform:scaleX(0)}}
+#brief{top:62%;text-shadow:0 1px 22px #050a17}
+#answer{letter-spacing:.19em;border-bottom:1px solid var(--gold)}#answer svg{margin-left:1.2em}
+#flash{background:#fff6db;opacity:0;z-index:8}
+.road #flash{animation:breakthrough .82s ease-out both}
+@keyframes breakthrough{0%{opacity:.88}100%{opacity:0}}
+.wait,.brief,.home{cursor:pointer}
+@media(max-aspect-ratio:8/5){#ledger{width:37vw}#seal{left:72%;width:45vw}nav button{width:11.6vw}#art #day{object-position:54% center}#hand{top:69%}}
+@media(max-height:580px){#ledger{width:38vw}h1,h2{font-size:6.6vh}.rows{height:7.65em}.meta{padding-top:.6em}nav{margin-top:3vh}#hand{width:13vh}}
+@media(max-width:860px){#scenes button{padding:0 .55em}#chapter{font-size:10px}nav button{min-width:92px}#ledger{width:42vw}#seal{width:40vw;left:73%}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}#remaining,#weather{display:none}#roll{transform:translateY(-5.12em)!important}}
+#chapter:has(span:empty){visibility:hidden}
+body[data-scene="snow"] #brief,body[data-scene="night"] #brief{top:74%}
+body[data-scene="snow"] #line,body[data-scene="night"] #line{font-size:3.05vw}
+body[data-scene="snow"] #voice,body[data-scene="night"] #voice{background:radial-gradient(ellipse,#05081670,transparent 70%);padding:.6em}
+body:not(.boot) #seal{visibility:hidden;transition:opacity .45s,visibility .45s,transform .7s var(--ease)}
+body:not(.wait) #ring *,body:not(.boot) #plate *{animation-play-state:paused}
+#brand:disabled{color:inherit;pointer-events:none;opacity:1}
+.join #brand:disabled,.road #brand:disabled{opacity:0}
+#scenes{white-space:nowrap}
+#scenes #infiniteReplay{color:var(--gold);position:relative;margin-right:.6em}
+#infiniteReplay:after{content:"";position:absolute;width:1px;background:currentColor;opacity:.46;height:1em;right:-.33em;top:calc(50% - .5em)}
+#scenes #infiniteReplay:hover{color:#fff5db}
+@media(max-width:720px){.brief #chapter,.home #chapter{visibility:hidden}#scenes{left:0;transform:none;gap:.1em}}
+
