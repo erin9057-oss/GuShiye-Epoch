@@ -82,6 +82,13 @@ body.film header{pointer-events:none}body.film header #music{pointer-events:auto
 #port i::before{content:'✧';color:#ffe1ae;margin-right:.45em}
 #port button::after{content:' ↗';color:#ffe1ae}
 @media(max-aspect-ratio:1/1){#port{bottom:9vh;max-width:90vw}#port>*{max-width:28vw}#status{display:none}}
+#seal.pending{transition:none;filter:none;scale:1}
+#seal.pending svg{transform:none;transition:none;filter:none;stroke-linejoin:round}
+#seal.pending svg circle[stroke-width],#seal.pending svg path[stroke-width]{stroke-width:1.1}
+#seal.pending span{font-weight:500;text-shadow:0 1px 2px #020b16}
+#seal.pending:before,#seal.pending:after{border-color:#c6e8ff99}
+#seal.pending:active svg{color:#b6e5ff}
+@media(prefers-reduced-motion:reduce){#seal.pending:before,#seal.pending:after{animation:none}}
 </style>
 <body class="sleep">
 <div class="sky"></div><canvas></canvas>

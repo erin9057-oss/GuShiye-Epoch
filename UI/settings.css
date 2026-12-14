@@ -51,3 +51,9 @@ footer button{min-width:102px;padding:10px 15px;border:1px solid #b9c1ca;border-
 #preview:hover{background:#eeeae3}
 @media(max-height:610px){.themes button{height:145px}body{padding:14px 25px}header{margin-bottom:12px}.fields{margin:16px 0 12px}.toggles{margin:15px 0}footer{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*,:before{transition:none!important}}
+
+[hidden],.toggles label[hidden]{display:none}
+#guide{font-size:13px;color:#71532d;margin:-5px 0 17px;line-height:1.55}
+.toggles label:has(:disabled){color:#687482;cursor:default}
+@media(max-width:760px){.toggles{gap:14px;flex-wrap:wrap}footer p{font-size:14px;letter-spacing:0}}
+@media(max-height:680px){.themes button{height:145px}body{padding:14px 25px}header{margin-bottom:12px}.fields{margin:16px 0 12px}.toggles{margin:15px 0}footer{padding-top:12px}#guide{margin:0 0 10px}}

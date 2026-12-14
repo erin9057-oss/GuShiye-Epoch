@@ -126,3 +126,5 @@ body:not(.wait) #ring *,body:not(.boot) #plate *{animation-play-state:paused}
 #scenes #infiniteReplay:hover{color:#fff5db}
 @media(max-width:720px){.brief #chapter,.home #chapter{visibility:hidden}#scenes{left:0;transform:none;gap:.1em}}
 
+
+.wait[data-resuming] #wish>*{animation:none}

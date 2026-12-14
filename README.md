@@ -24,6 +24,20 @@
 3. 勾选想要的播放时机，点「保存」。登录播放和解锁播放默认都是关闭的。打开任意一项后，请保留应用的位置不要移动，并允许它在后台运行；如果之后挪动过位置，在新位置重新打开并保存一次。
 4. 关掉设置窗口后，菜单栏会出现一个星光图标，点它可以重新打开设置、播放已保存的篇章，或者退出程序。
 
+### 想在解锁前就见到他？
+
+M 系列 Mac 升到 macOS 27 或更高版本后，用上面的 Apple Silicon 版就行。墙纸扩展和两段动画都在「时序.app」里，不用另外装 Phosphene。Intel Mac、较早版本的 macOS 和 Windows 仍然是解锁后从头播放。
+
+1. 选好篇章，勾「沉浸式锁屏」。这时「解锁时播放」会一起勾上。点「保存并选墙纸」，会自动打开「系统设置 → 墙纸」。
+2. 找到「时序」这一组。选了**银非集团**就点「**银非集团 · 冰海**」，选了**星球意识**就点「**星球意识 · 初醒**」。桌面也会换成这一篇的风景。换篇章时，记得把墙纸一起换掉。
+3. 按 Control + Command + Q 锁屏试试。开场和台词只播一遍，然后雨还在下，或是两只手一直交叠着，音乐会继续。照常解锁，再轻触掌心或印记。着急时也可以直接解锁，不用等开场放完。
+
+锁屏时就会有声音，想安静地看，先勾「默认静音」。锁屏里的星球名固定为「你的星球」。点「预览」、从菜单栏播放或刚开机登录时，看到的仍然是完整篇章。
+
+没找到「时序」？先确认打开的是「应用程序」里新版的「时序.app」，再关掉系统设置，重新点「保存并选墙纸」。主屏幕没选对应墙纸时，解锁后仍会从头播。
+
+想换回去，取消「沉浸式锁屏」，点「保存」，在系统设置里选回自己原来的墙纸。解锁后也不想播的话，把「解锁时播放」一起取消。
+
 ## 两段篇章
 
 **银非集团** 从《冰海》开始，开场可以暂停翻页，等雨落在玻璃上，轻触掌心继续（触屏版mbp终于用了用武之地）。片尾会停留约七秒，可以选日出、早茶、初雪或晚安；选日出可以在木屋和山顶之间来回切换，轻触回应或播放动画结束后回到桌面。
@@ -48,7 +62,7 @@
 
 **macOS** 的设置保存在当前 Mac 的本地用户偏好中，快捷方式只保存应用标识。「银非集团」里展示的是 Finder、Dock、SystemUIServer、ControlCenter、NotificationCenter、WindowManager 这六个 macOS 系统组件的本机运行状态，读不到时会显示横线，想展示其他进程可以在源码修改。
 
-卸载前先关闭两个自动播放开关并保存，从菜单栏退出，再删掉「时序.app」。开启自动播放会在 `~/Library/LaunchAgents/studio.epoch.gushiye.login.plist` 写入个人登录项；如果已经先删了应用，手动删掉这个文件。想把自定义内容一并清掉，退出前先点「恢复默认」并保存。
+用过沉浸式锁屏的话，卸载前先选回其他墙纸。取消「沉浸式锁屏」和两个自动播放开关并保存，从菜单栏退出，再删掉「时序.app」。开启自动播放会在 `~/Library/LaunchAgents/studio.epoch.gushiye.login.plist` 写入个人登录项；如果已经先删了应用，手动删掉这个文件。想把自定义内容一并清掉，退出前先点「恢复默认」并保存。
 
 ## 从源码构建
 
@@ -64,12 +78,14 @@
 
 ### macOS
 
-构建只需要 Apple Command Line Tools（含 Swift）。源码和影音素材分开放置，克隆或解压源码后双击 `build.command`。如果源码旁边没有 `Media` 目录，脚本会请你选一个已有的「时序.app」作为本地素材来源，只从中读取下面列出的文件，不会运行所选应用。也可以在源码目录用终端直接执行：
+普通版只需要 Apple Command Line Tools（含 Swift）。要编译墙纸扩展，请在 M 系列 Mac 上安装并选用 Xcode 27，素材来源选新版 Apple Silicon 应用。源码和影音素材分开放置，克隆或解压源码后双击 `build.command`。如果源码旁边没有 `Media` 目录，脚本会请你选一个已有的「时序.app」作为本地素材来源，只从中读取下面列出的文件，不会运行所选应用。也可以在源码目录用终端直接执行：
 
 ```sh
 ./build.command "/Applications/时序.app"
 # 或者使用自己准备的素材目录
 ./build.command ./Media
+# 只构建解锁后播放的普通版
+EPOCH_STANDARD_ONLY=1 ./build.command "/Applications/时序.app"
 ```
 
 编译好的成品在 `build/时序.app`，包含 Apple Silicon 和 Intel 两种架构，采用本地临时签名，未做苹果开发者公证。
@@ -86,8 +102,19 @@
 | Infinite · 音频 | `opening.m4a`、`together.m4a`、`mountain.m4a`、`piano.m4a`、`dawn.m4a`、`tea.m4a`、`snow.m4a`、`night.m4a` |
 | Infinite · 图片 | `approach-cover.jpg`、`palm.jpg`、`portrait.png`、`arrival.jpg`、`towers.jpg`、`snowman.jpg`、`tea.png`、`tea-wide.png`、`door.jpg`、`sun.jpg` |
 
+制作沉浸式锁屏还需要下面的文件。直接从 Apple Silicon 版构建时不用手动整理。
+
+| 目录 | 文件 |
+| --- | --- |
+| `Orbit` 和 `Infinite` 各一份 | `Prelude.wav`、`Echo.wav`、`mark.jpg` |
+| `Orbit/Hands` | `0.jpg` 至 `30.jpg` |
+| `videos/Orbit` | `时序-星球意识.mp4`、`loop.mp4`、`thumbnail.jpg` |
+| `videos/Infinite` | `时序-银非集团.mp4`、`loop.mp4`、`thumbnail.jpg` |
+
 画面与对白涉及《世界之外》顾时夜相关剧情、卡面和《星际园丁》PV，配乐包括《冰海》《雪落银河》等。原作、美术、配音和音乐版权归各自权利人所有，本源码不包含素材的再分发许可，请仅使用有权使用的素材。
 
 ## 许可
 
 原创代码采用 [PolyForm Noncommercial 1.0.0](LICENSE)。可以为非商业用途修改和分享代码，分享时请附上许可原文或链接。游戏画面、对白、配音和音乐不在这份授权内。
+
+墙纸扩展改编自 [Phosphene 1.12.0](https://github.com/kageroumado/phosphene)，保留原作者的 [MIT 许可](Wallpaper/LICENSE)。

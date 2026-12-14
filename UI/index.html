@@ -26,8 +26,10 @@
   <label title="每次登录这台 Mac，我都来接你。"><input type="checkbox" id="login">登录时播放</label>
   <label title="你解锁屏幕时，我也会在。"><input type="checkbox" id="unlock">解锁时播放</label>
   <label title="想听我的声音时，点一下右上角就好。"><input type="checkbox" id="mute">默认静音</label>
+  <label id="lockOption" hidden><input type="checkbox" id="immersive" aria-describedby="guide">沉浸式锁屏</label>
   <button id="reset">恢复默认</button>
  </section>
+ <p id="guide" hidden aria-live="polite"></p>
 </main>
 <footer>
  <p id="note" role="status"></p>

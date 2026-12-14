@@ -486,14 +486,20 @@ function volume(){
  speaker.textContent=(off?'×':'♫')+'　雪落银河'
  speaker.setAttribute('aria-pressed',String(off));speaker.title=off?'恢复声音 · M':'静音 · M'
 }
-function openScene(){
+function openScene(at){
+ const resume=Number.isFinite(at)
+ seal.classList.toggle('pending',resume)
+ if(resume)$('#intro').style.transition='none'
+ else $('#intro').style.removeProperty('transition')
  port.hidden=true
- ice.volume=1;looped=false;trigger=0;nowPost=-1;nowPre=0;start=performance.now();stopClock=new Date();tick()
- listen.hidden=true;replay.hidden=true;seal.hidden=true;galaxy.pause();galaxy.currentTime=0;ice.currentTime=0
+ ice.volume=1;looped=resume;trigger=0;nowPost=-1;nowPre=resume?at:0;start=performance.now();stopClock=new Date();tick()
+ listen.hidden=true;replay.hidden=true;seal.hidden=true;galaxy.pause();galaxy.currentTime=0;ice.currentTime=nowPre
+ if(resume)paint(nowPre,-1,nowPre)
  cue(ice)
 }
 function wake(){
  if(trigger||seal.hidden)return;
+ if(cfg.waitingAt)native?.postMessage('bedEnd')
  trigger=performance.now();nowPost=0;galaxy.currentTime=0;cue(galaxy);tick()
  const soften=now=>{
   if(!trigger)return

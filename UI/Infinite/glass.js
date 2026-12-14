@@ -264,6 +264,12 @@ function weather(now){
 window.onresize=geometry;
 document.documentElement.style.setProperty('--safe',(cfg.top||0)+'px');
 clock();setInterval(clock,10000);sound();geometry();
-send('ready');
-openLedger();
+if(cfg.waitingAt){
+ wait();
+ body.dataset.resuming="true";
+ $('palm').decode().catch(()=>{}).then(()=>send('ready'))
+}else{
+ send('ready');
+ openLedger()
+}
 requestAnimationFrame(weather)

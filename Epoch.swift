@@ -29,6 +29,7 @@ struct Options {
     var planet:String
     var login:Bool
     var unlock:Bool
+    var immersive:Bool
     var mute:Bool
     var ids:[String]
     init(_ data:Fields = prefs.dictionary(forKey:"Settings") ?? [:]) {
@@ -40,13 +41,14 @@ struct Options {
         player = name("player",6)
         planet = name("planet",8)
         login = data["login"] as? Bool ?? false
-        unlock = data["unlock"] as? Bool ?? false
+        immersive = hasWallpapers && data["immersive"] as? Bool == true
+        unlock = immersive || data["unlock"] as? Bool == true
         mute = data["mute"] as? Bool ?? false
         let saved = data["ids"] as? [String] ?? []
         ids = saved.count == 3 ? saved : ["","",""]
     }
     var values:Fields {
-        ["theme":theme,"player":player,"planet":planet,"login":login,"unlock":unlock,"mute":mute]
+        ["theme":theme,"player":player,"planet":planet,"login":login,"unlock":unlock,"mute":mute,"immersive":immersive]
     }
     func persist() {
         var data = values
@@ -103,6 +105,11 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
     var current = Options()
     var preview = false
     var fading = false
+    let backdrop = BackdropBridge()
+    let music = LockMusic()
+    var drift:Drift?
+    var dark = false
+    var began:TimeInterval?
     var soundtrack:AVAudioPlayer?
     var gain:Float = 1
     var previous:NSRunningApplication?
@@ -133,12 +140,80 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         let center = DistributedNotificationCenter.default()
         center.addObserver(self,selector:#selector(onLock),name:.init("com.apple.screenIsLocked"),object:nil,suspensionBehavior:.deliverImmediately)
         center.addObserver(self,selector:#selector(onUnlock),name:.init("com.apple.screenIsUnlocked"),object:nil,suspensionBehavior:.deliverImmediately)
+        let workspace = NSWorkspace.shared.notificationCenter
+        workspace.addObserver(self,selector:#selector(sleep),name:NSWorkspace.screensDidSleepNotification,object:nil)
+        workspace.addObserver(self,selector:#selector(wake),name:NSWorkspace.screensDidWakeNotification,object:nil)
+        for event in [NSWorkspace.didActivateApplicationNotification,NSWorkspace.activeSpaceDidChangeNotification] {
+            workspace.addObserver(self,selector:#selector(updateDesktop),name:event,object:nil)
+        }
+        updateDesktop()
         if CommandLine.arguments.contains("--login") {
             if saved.login { playSaved() }
         } else { configure() }
     }
-    @objc func onLock() { if overlay != nil { finish(immediate:true) } }
-    @objc func onUnlock() { if saved.unlock { playSaved() } }
+    @objc func updateDesktop() {
+        guard !locked else { return }
+        let orbit = saved.theme == "Orbit"
+        guard saved.isCurrentWallpaper else {
+            drift?.hide()
+            drift = nil
+            return
+        }
+        if drift?.orbit != orbit {
+            drift?.hide()
+            drift = Drift(picture:saved.folder.appendingPathComponent(orbit ? "cloud.jpg" : "door.jpg"),orbit:orbit)
+            drift?.observe()
+        }
+    }
+    @objc func sleep() {
+        dark = true
+        music.stop()
+    }
+    @objc func wake() {
+        dark = false
+        if locked && saved.isCurrentWallpaper { startLockMusic() }
+    }
+    func startLockMusic() {
+        guard !dark, !music.active else { return }
+        let first = began == nil
+        if first { began = ProcessInfo.processInfo.systemUptime }
+        music.play(in:saved.folder,intro:first,muted:saved.mute)
+    }
+    @objc func onLock() {
+        if overlay != nil { finish(immediate:true) }
+        guard locked, saved.isCurrentWallpaper else { return }
+        backdrop.stage(saved.folder.appendingPathComponent("mark.jpg"))
+        startLockMusic()
+    }
+    @objc func onUnlock() {
+        guard saved.unlock else { return }
+        // The session dictionary may update just after the unlock notification.
+        if locked {
+            DispatchQueue.main.asyncAfter(deadline:.now()+0.1) { [weak self] in
+                guard self?.locked == false else { return }
+                self?.resume()
+            }
+        } else { resume() }
+    }
+    func resume() {
+        guard overlay == nil, !locked else { return }
+        updateDesktop()
+        let joined = saved.isCurrentWallpaper
+        if joined {
+            if !music.active { music.play(in:saved.folder,intro:false,muted:saved.mute) }
+        } else {
+            music.stop()
+            backdrop.clear()
+        }
+        let elapsed = began.map { ProcessInfo.processInfo.systemUptime - $0 } ?? 0
+        began = nil
+        let position = 12.36 + max(0,elapsed-12.36).truncatingRemainder(dividingBy:15.44)
+        if joined && saved.theme == "Orbit" {
+            let frame = Int((position-12.36)*2)
+            backdrop.stage(saved.folder.appendingPathComponent("Hands/\(frame).jpg"))
+        }
+        play(saved,previewing:false,waitingAt:joined ? position : nil)
+    }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool) -> Bool {
         configure()
         return true
@@ -147,17 +222,20 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         if overlay?.isVisible == true && !fading { finish(immediate:true) }
     }
     func applicationDidChangeScreenParameters(_ note:Notification) {
+        updateDesktop()
         if let screen = NSScreen.main {
             overlay?.setFrame(screen.frame,display:true)
             scene?.evaluateJavaScript("document.documentElement.style.setProperty('--safe','\(screen.safeAreaInsets.top)px')")
         }
     }
-    func page(_ file:String,_ bounds:NSRect,_ options:Options) -> Page {
+    func page(_ file:String,_ bounds:NSRect,_ options:Options,waitingAt:Double? = nil) -> Page {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
         config.mediaTypesRequiringUserActionForPlayback = []
         let bridge = config.userContentController
         var data = options.values
+        data["wallpapers"] = hasWallpapers
+        if let waitingAt { data["waitingAt"] = waitingAt }
         data["labels"] = labels(options.ids)
         data["top"] = NSScreen.main?.safeAreaInsets.top ?? 0
         if file == "Infinite/index.html" {
@@ -181,7 +259,7 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         guard overlay == nil else { return }
         if settings == nil {
             let bounds = NSScreen.main?.visibleFrame ?? NSRect(x:0,y:0,width:860,height:720)
-            let w = NSWindow(contentRect:NSRect(x:0,y:0,width:min(852,bounds.width-12),height:min(652,bounds.height-50)),
+            let w = NSWindow(contentRect:NSRect(x:0,y:0,width:min(852,bounds.width-12),height:min(hasWallpapers ? 712 : 652,bounds.height-50)),
                              styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
             w.title = "时序 · 顾时夜"
             w.isReleasedWhenClosed = false
@@ -198,7 +276,7 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         settings?.makeFirstResponder(panel)
     }
     @objc func playSaved(){ play(saved,previewing:false) }
-    func play(_ options:Options,previewing:Bool) {
+    func play(_ options:Options,previewing:Bool,waitingAt:Double? = nil) {
         guard overlay == nil, !locked, let screen = NSScreen.main else { return }
         preview = previewing
         previous = NSWorkspace.shared.frontmostApplication
@@ -210,11 +288,13 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         w.level = NSWindow.Level(rawValue:NSWindow.Level.statusBar.rawValue+2)
         w.setFrame(screen.frame,display:false)
         overlay = w
-        w.contentView = page(options.theme+"/index.html",w.contentView!.bounds,options)
+        w.contentView = page(options.theme+"/index.html",w.contentView!.bounds,options,waitingAt:waitingAt)
     }
     func finish(_ destination:String = "exit",immediate:Bool=false) {
         guard let window = overlay, !fading else { return }
         fading = true
+        music.stop()
+        backdrop.clear()
         scene?.configuration.userContentController.removeScriptMessageHandler(forName:"surface")
         scene?.pauseAllMediaPlayback()
         soundtrack?.stop()
@@ -274,8 +354,16 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
         if action["preview"] != nil { play(next,previewing:true);return }
         do {
             try next.save()
+            let choose = next.immersive
+            let restore = !next.immersive && saved.isCurrentWallpaper
             saved = next
+            updateDesktop()
             panel?.evaluateJavaScript("saved()")
+            if choose || restore, let url = URL(string:"x-apple.systempreferences:com.apple.Wallpaper-Settings.extension") {
+                if !NSWorkspace.shared.open(url) {
+                    panel?.evaluateJavaScript("notify('请打开「系统设置」里的「墙纸」。')")
+                }
+            }
         } catch { panel?.evaluateJavaScript("notify('未能更新登录项，请检查用户目录权限。')") }
     }
     func userContentController(_ controller:WKUserContentController,didReceive message:WKScriptMessage) {
@@ -291,13 +379,17 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
             app.activate(ignoringOtherApps:true)
             overlay?.makeFirstResponder(scene)
             if current.theme == "Orbit" {
-                scene?.evaluateJavaScript("if(!start) openScene()")
+                scene?.evaluateJavaScript("if(!start) openScene(cfg.waitingAt)")
             }
+            backdrop.reveal(after:scene)
+        case "bedEnd": music.stop(fade:true)
         case "mute","sound":
+            music.mute(s == "mute")
             current.mute = s == "mute"
             soundtrack?.volume = current.mute ? 0 : gain
         case "opening","piano","mountain":
             guard current.theme == "Infinite" else { return }
+            music.stop(fade:true)
             soundtrack?.stop()
             gain = s == "opening" ? 1 : 0.68
             soundtrack = try? AVAudioPlayer(contentsOf:root.appendingPathComponent("Infinite/"+s+".m4a"))
@@ -308,7 +400,7 @@ final class Epoch:NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNav
             if !current.mute { soundtrack?.setVolume(gain,fadeDuration:0.16) }
         case "holdMusic": soundtrack?.pause()
         case "resumeMusic": soundtrack?.play()
-        case "stopMusic": soundtrack?.stop();soundtrack = nil
+        case "stopMusic": music.stop(fade:true);soundtrack?.stop();soundtrack = nil
         case "exit","0","1","2":finish(s)
         default:break
         }
