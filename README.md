@@ -2,13 +2,22 @@
 
 > 下次，在哪里见面？
 
-此项目是 macOS 用的《世界之外》顾时夜非官方同人登录动画。这是在输完密码或 Touch ID 解锁之后的额外解锁动画，目前还无法替代苹果原本的开机画面，也不会接管系统密码。可以选择在登录后或解锁后自动播放，平时想看时也可以手动打开。
+此项目是 Windows 和 macOS 用的《世界之外》顾时夜非官方同人登录动画。这是在输完密码、用 Windows Hello 或 Touch ID 解锁之后的额外解锁动画，不会替代系统原本的开机画面，也不会接管系统密码。可以选择在登录后或解锁后自动播放，平时想看时也可以手动打开。
 
-[下载 Apple Silicon 版（M 系列）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Apple-Silicon.zip)　·　[下载 Intel 版](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Intel.zip)
+[下载 Windows 版（x64）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/download/v1.1.0/Epoch-Windows-x64.zip)　·　[下载 Apple Silicon 版（M 系列）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Apple-Silicon.zip)　·　[下载 Intel 版](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Intel.zip)
 
 ## 第一次使用
 
-需要 macOS 13 及以上版本。
+### Windows 10 / 11（x64）
+
+1. 下载上面的 Windows 版，右键点压缩包，选「全部解压」。把解压出来的 `Epoch` 文件夹放到你想长期保留的位置，打开它，双击 `Epoch.exe`。不用另外下载影音素材，别把 exe 单独挪出来。
+2. 选「银非集团」或「星球意识」，点「预览」。按 Esc 回到设置。想换个称呼，填好再点「保存」。
+3. 想在开机登录后见面，就勾「登录时播放」；想在锁屏再解锁后见面，就勾「解锁时播放」。两项默认都不勾。选好点「保存」。自动播放用主屏，预览用设置窗口所在的屏幕。
+4. 关掉设置后，双击任务栏右边的星光图标可以再打开。找不到的话，点一下时钟旁的 ∧。右键点星光图标可以播放或退出。
+
+如果电脑提示缺少 WebView2，请安装微软的 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)，再打开 `Epoch.exe`。
+
+### macOS 13 及以上
 
 1. 可以直接运行完整应用，把「时序.app」拖进「应用程序」文件夹，双击打开。影音素材已经打包在应用里，不用另外下载。如果想修改源码的话，按章节「从源码构建」步骤。
 2. 可选「银非集团」或「星球意识」两版开机动画，默认称呼为玩家可以自定义，可以点「预览」试听和试看。预览不会改动已保存的设置，按 Esc 返回。
@@ -25,8 +34,8 @@
 | --- | --- |
 | 称呼 | 两篇共用，留空默认显示「玩家」。 |
 | 星球名 | 只用于「星球意识」，留空默认显示「你的星球」。 |
-| 片尾快捷方式 | 点 ＋ 选取最多三个本机已安装的 Mac 应用，点 × 取消。两篇共用，不设置的位置保留原本的装饰元素。预览时点快捷方式也会直接打开对应的应用。 |
-| 登录时播放 | 登录 macOS 后自动播放选好的篇章。 |
+| 片尾快捷方式 | 点 ＋ 选取最多三个本机应用（Windows 选 .exe 文件），点 × 取消。两篇共用，不设置的位置保留原本的装饰元素。预览时点快捷方式也会直接打开对应的应用。 |
+| 登录时播放 | 登录系统后自动播放选好的篇章。 |
 | 解锁时播放 | 锁屏后再次解锁时播放。只勾这一项时，登录后程序会在后台等候。 |
 | 默认静音 | 控制每次开播时是否有声。播放中点右上角声音按钮或按 M 可以临时切换。 |
 | 恢复默认 | 清空称呼、星球名和快捷方式，关闭自动播放和默认静音，点「保存」后生效。 |
@@ -35,11 +44,25 @@
 
 ## 本地数据与卸载
 
-设置保存在当前 Mac 的本地用户偏好中，快捷方式只保存应用标识。「银非集团」里展示的是 Finder、Dock、SystemUIServer、ControlCenter、NotificationCenter、WindowManager 这六个 macOS 系统组件的本机运行状态，读不到时会显示横线，想展示其他进程可以在源码修改。
+**Windows** 的设置和快捷方式路径保存在 `%LOCALAPPDATA%\Epoch\User`。想卸载，先取消勾选两项自动播放并保存，再右键点任务栏的星光图标，选「退出」，删掉解压出来的 `Epoch` 文件夹。想连同设置一起清掉，再删掉上面的 User 文件夹。
+
+**macOS** 的设置保存在当前 Mac 的本地用户偏好中，快捷方式只保存应用标识。「银非集团」里展示的是 Finder、Dock、SystemUIServer、ControlCenter、NotificationCenter、WindowManager 这六个 macOS 系统组件的本机运行状态，读不到时会显示横线，想展示其他进程可以在源码修改。
 
 卸载前先关闭两个自动播放开关并保存，从菜单栏退出，再删掉「时序.app」。开启自动播放会在 `~/Library/LaunchAgents/studio.epoch.gushiye.login.plist` 写入个人登录项；如果已经先删了应用，手动删掉这个文件。想把自定义内容一并清掉，退出前先点「恢复默认」并保存。
 
 ## 从源码构建
+
+### Windows
+
+在 Windows x64 上准备 .NET Framework 4.8 和下方的素材。也可以先解压 Windows 版，把里面的 `UI` 文件夹当作素材目录。在源码根目录用 PowerShell 运行：
+
+```powershell
+.\Windows\build.ps1 -Media .\Media
+```
+
+构建脚本从 NuGet 下载 WebView2 SDK。成品在 `build\Epoch`，双击里面的 `Epoch.exe`。再次构建前，请先移走上一次的成品。
+
+### macOS
 
 构建只需要 Apple Command Line Tools（含 Swift）。源码和影音素材分开放置，克隆或解压源码后双击 `build.command`。如果源码旁边没有 `Media` 目录，脚本会请你选一个已有的「时序.app」作为本地素材来源，只从中读取下面列出的文件，不会运行所选应用。也可以在源码目录用终端直接执行：
 
