@@ -1,10 +1,24 @@
 # 时序 · 顾时夜
 
+[下载 Windows 版（x64）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/download/v1.1.0/Epoch-Windows-x64.zip)　·　[下载 Apple Silicon 版（M 系列）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Apple-Silicon.zip)　·　[下载 Intel 版](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Intel.zip)
+
+## Mac 提示「未打开“时序”」怎么办？
+
+Mac 版还没经过 Apple 公证。看到「Apple 无法验证“时序”」时，先确认安装包是从本项目发行页下载的，且没有被改动。
+
+1. 点左边的 **「完成」**，不要点「移到废纸篓」。
+2. 点屏幕左上角的苹果标志 → **「系统设置」→「隐私与安全性」**，往下滚到「安全性」。
+3. 找到「已阻止“时序”以保护 Mac」，点右边的 **「仍要打开」**，按提示用密码或 Touch ID 确认，再点「打开」。
+
+没看到「仍要打开」？回到「应用程序」再双击一次「时序」，然后回到「隐私与安全性」查看。
+
+[苹果官方截图](https://support.apple.com/zh-cn/102445)里的「示例 App」就是你电脑上显示的「时序」。
+
+<img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/zh-cn/macos-sequoia-app-not-opened-could-not-verify-free-from-malware.png" width="230" alt="第一步：点左下角的完成"> <img src="https://cdsassets.apple.com/live/7WUAS350/images/macos/sequoia/locale/zh-cn/macos-sequoia-system-settings-privacy-and-security-open-app-anyway.png" width="470" alt="第二、三步：在隐私与安全性里点仍要打开">
+
 > 下次，在哪里见面？
 
 此项目是 Windows 和 macOS 用的《世界之外》顾时夜非官方同人登录动画。这是在输完密码、用 Windows Hello 或 Touch ID 解锁之后的额外解锁动画，不会替代系统原本的开机画面，也不会接管系统密码。可以选择在登录后或解锁后自动播放，平时想看时也可以手动打开。
-
-[下载 Windows 版（x64）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/download/v1.1.0/Epoch-Windows-x64.zip)　·　[下载 Apple Silicon 版（M 系列）](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Apple-Silicon.zip)　·　[下载 Intel 版](https://github.com/erin9057-oss/GuShiye-Epoch/releases/latest/download/Epoch-Intel.zip)
 
 ## 第一次使用
 
@@ -20,17 +34,6 @@
 ### macOS 13 及以上
 
 1. 可以直接运行完整应用，把「时序.app」拖进「应用程序」文件夹，双击打开。影音素材已经打包在应用里，不用另外下载。如果想修改源码的话，按章节「从源码构建」步骤。
-
-   > **第一次打开时提示「Apple 无法验证“时序”」？**
-   >
-   > Mac 版尚未经过 Apple 公证。确认安装包来自本项目的发行页、没有被改动后，按下面的步骤打开。
-   >
-   > 1. 在弹窗里点「完成」，不要点「移到废纸篓」。
-   > 2. 点屏幕左上角的苹果标志 →「系统设置」→「隐私与安全性」，往下滚动，找到「时序」被阻止打开的提示。
-   > 3. 点「仍要打开」，按提示用密码或 Touch ID 确认，再点「打开」。
-   >
-   > 没看到「仍要打开」？回到「应用程序」，再双击一次「时序」，然后回到「隐私与安全性」查看。以后打开同一份应用，直接双击就好。[查看 Apple 的图解](https://support.apple.com/zh-cn/102445)
-
 2. 可选「银非集团」或「星球意识」两版开机动画，默认称呼为玩家可以自定义，可以点「预览」试听和试看。预览不会改动已保存的设置，按 Esc 返回。
 3. 勾选想要的播放时机，点「保存」。登录播放和解锁播放默认都是关闭的。打开任意一项后，请保留应用的位置不要移动，并允许它在后台运行；如果之后挪动过位置，在新位置重新打开并保存一次。
 4. 关掉设置窗口后，菜单栏会出现一个星光图标，点它可以重新打开设置、播放已保存的篇章，或者退出程序。
